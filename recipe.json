@@ -49,8 +49,10 @@
       "name": "날짜",
       "path": [
         "date",
-        "published"
-      ]
+        "published",
+        "published_at"
+      ],
+      "fmt": "cut:16"
     },
     {
       "name": "링크",
