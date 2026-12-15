@@ -1,0 +1,25 @@
+{
+  "name": "apick-company-news-digest",
+  "version": "1.0.0",
+  "description": "기업 뉴스 다이제스트 — 회사명 목록의 최신 뉴스를 모아 거래처 이슈 모니터링 표를 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "company-news-digest": "bin/company-news-digest.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/company-news-digest.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "news",
+    "company"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

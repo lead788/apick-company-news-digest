@@ -1,0 +1,85 @@
+{
+  "id": "apick-company-news-digest",
+  "bin": "company-news-digest",
+  "title": "기업 뉴스 다이제스트",
+  "description": "회사명 목록의 최신 뉴스를 모아 거래처 이슈 모니터링 표를 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "count",
+      "help": "회사당 기사 수",
+      "default": "5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/company_news",
+      "params": {
+        "keyword": "{input}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "회사",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ]
+    },
+    {
+      "name": "출처",
+      "path": [
+        "source",
+        "press"
+      ]
+    },
+    {
+      "name": "날짜",
+      "path": [
+        "date",
+        "published"
+      ]
+    },
+    {
+      "name": "링크",
+      "path": [
+        "link",
+        "url"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "news",
+      "items",
+      "results"
+    ]
+  },
+  "summary": [
+    {
+      "type": "changed",
+      "title": "새 기사"
+    }
+  ],
+  "watch": {
+    "key": [
+      "링크"
+    ],
+    "fields": [
+      "제목"
+    ],
+    "markFirstRun": true
+  }
+}

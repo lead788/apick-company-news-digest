@@ -1,0 +1,43 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "예시주식회사"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/company_news": {
+      "news": [
+        {
+          "title": "예시주식회사 신제품 공개",
+          "source": "예시일보",
+          "date": "2026-11-29",
+          "link": "https://news.example.com/2"
+        }
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "제목": "예시주식회사 신제품 공개"
+  },
+  "expectedRows": [
+    {
+      "입력값": "예시주식회사",
+      "회사": "예시주식회사",
+      "제목": "예시주식회사 신제품 공개",
+      "출처": "예시일보",
+      "날짜": "2026-11-29",
+      "링크": "https://news.example.com/2",
+      "처리상태": "완료",
+      "변동": "신규"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/company_news"
+  ],
+  "expectedFirstParams": {
+    "keyword": "예시주식회사",
+    "limit": "5"
+  }
+}
